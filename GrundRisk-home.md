@@ -1,12 +1,25 @@
 Grundrisk API integration guide to Preliminary screening endpoint.
 
-##### Table of Contents
-[1. The code](#code)
-
-[2. Security and access to the endpoint](#security)
-
-[3. Danmarks Miljøportal's Identity Provider](#identityprovider)
-
+#### Table of Contents
+- [1. The code](#1-the-code)
+  * [.net core client with security](#net-core-client-with-security)
+  * [How to generate C# API Client from swagger via NSwagStudio](#how-to-generate-c--api-client-from-swagger-via-nswagstudio)
+  * [Spa that show data](#spa-that-show-data)
+- [2. Security and access to the endpoint](#2-security-and-access-to-the-endpoint)
+  * [API urls](#api-urls)
+  * [Web urls](#web-urls)
+- [3. Danmarks Miljøportal's Identity Provider](#3-danmarks-milj-portal-s-identity-provider)
+- [4. The screening flags in the response from the API endpoint `/preliminaryScreenings`](#4-the-screening-flags-in-the-response-from-the-api-endpoint---preliminaryscreenings-)
+- [5. Standard parameters in the response](#5-standard-parameters-in-the-response)
+- [6. The premilinary screening and riskassessment web links in the response](#6-the-premilinary-screening-and-riskassessment-web-links-in-the-response)
+- [7. Landfills](#7-landfills)
+- [8. Removal reasons](#8-removal-reasons)
+- [9. CompoundTranslationType enum:](#9-compoundtranslationtype-enum-)
+- [10. Test input  for preliminary screening](#10-test-input--for-preliminary-screening)
+- [11. Overruling screening](#11-overruling-screening)
+- [12. Screening log](#12-screening-log)
+- [13. Jar endpoints](#13-jar-endpoints)
+- [14. Notification events sent to Jar](#14-notification-events-sent-to-jar)
 
 # 1. The code
 
