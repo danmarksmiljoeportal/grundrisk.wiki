@@ -220,7 +220,7 @@ and has currently the values
 
 4. CompoundOrigin enum:
 
-[Definition of CompoundOrigin enum](./Wiki/Domains/Enums/CompoundOrigin.md)
+[Definition of CompoundOrigin enum](./CompoundOrigin-enum)
 
 * If IsLandfill of preliminary screening in the response is true, the list of preliminary screening contains 10 results that have CompoundOrigin is Landfill
 
