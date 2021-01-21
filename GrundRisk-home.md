@@ -2,8 +2,11 @@ Grundrisk API integration guide to Preliminary screening endpoint.
 
 ##### Table of Contents
 [1. The code](#code)
+
 [2. Security and access to the endpoint](#security)
-[3. Danmarks Miljøportal's Identity Provider](#identityProvider)
+
+[3. Danmarks Miljøportal's Identity Provider](#identityprovider)
+
 
 # 1. The code
 
