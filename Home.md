@@ -448,7 +448,7 @@ There are 10 rules to be applied.
 - Comparison rule 9: Save screening if sum of V2 polygon areas exceeds 5% (configurable)
 - Comparison rule 10: Save screening if there is changes in missing activities/pollutioncause/pollutants
 
-[Definition of OverrulingScreeningType enum](./Wiki/Domains/Enums/OverrulingScreeningType.md)
+[Definition of OverrulingScreeningType enum](./OverrulingScreeningType-enum)
 
 # 12. Screening log
 One of the output after doing a screening is the screening log.
@@ -568,9 +568,9 @@ Then this screening log data will be used in many places like the Jar endpoints 
   }
 ```
 
-[Definition of ReasonToSaveScreening enum](./Wiki/Domains/Enums/ReasonToSaveScreening.md)
+[Definition of ReasonToSaveScreening enum](./ReasonToSaveScreening-enum)
 
-[Definition of ScreeningTriggeredBy enum](./Wiki/Domains/Enums/ScreeningTriggeredBy.md)
+[Definition of ScreeningTriggeredBy enum](./ScreeningTriggeredBy-enum)
 
 # 13. Jar endpoints
 There is a need to provide latest screening data together with screening log and risk calculations data to Jar consuming those data, thus some endpoints are created to adapt this need. Also, Jar's events are created to do notification jobs to Jar system side once there is a new screening or a new risk calculation being started or updated.
