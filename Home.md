@@ -910,15 +910,29 @@ There are 3 events to be sent to Jar as following listed:
          "RemovedV2PolygonAreaInTotal":0.0,
          "AddedExceedFactor":0.0,
          "RemovedExceedFactor":0.0,
-         "ScreeningTriggeredBy":1
+         "ScreeningTriggeredBy":1,
+         "ReassessedToStatus": 0,
+         "ReassessmentComment": "test"
       },
       "LocationScreeningRisk":1,
       "ScreeningPolygonResult":{
-         "Type":0,
-         "HasData":true,
-         "Factor":1141.8569521352997,
-         "PolygonStatus":1,
-         "Pollutant":"MTBE"
+               "Type":1,
+               "HasData":true,
+               "Factor":59224.976254764406,
+               "PolygonStatus":0,
+               "Reassessment":{
+                    "ReassessedToStatus":0,
+                    "ReassementDate":"2021-01-26T07:55:41.3779399+00:00",
+                    "Comment":"test",
+                    "CaseWorker":{
+                         "Id":"-",
+                         "Name":"MSTGR",
+                         "Email":"ppd@globeteam.com",
+                         "Cvr":"25798376",
+                         "Region":0
+                    }
+                },
+               "Pollutant":"2,4-dichlorphenol"
       },
       "CreatedAt":"2021-01-26T06:26:36.4255769+00:00",
       "LocationId":"8d851502-0b69-4df7-a828-0f60404306b1",
