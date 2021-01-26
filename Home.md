@@ -858,87 +858,144 @@ There are 3 events to be sent to Jar as following listed:
    "topic":"/subscriptions/fba565a8-9d8b-4667-9650-42dfffff035d/resourceGroups/grundriskudv/providers/Microsoft.EventGrid/topics/grsk-udv-jar-egt",
    "subject":"Jar.Screening.New",
    "data":{
-      "ReasonToSave":10,
-      "ScreeningLog":{
-         "NewScreeningAt":"2021-01-26T06:26:36.4255769+00:00",
-         "PreviousScreeningAt":"2021-01-26T04:01:59.7819465+00:00",
-         "ReasonToSave":10,
-         "OverrulingScreeningRulesApplied":[
-            40
+      "id":"string",
+      "createdAt":"2021-01-26T08:09:52.370Z",
+      "locationId":"3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "locationNumber":"string",
+      "region":0,
+      "type":"string",
+      "reasonToSave":0,
+      "screeningLog":{
+         "newScreeningAt":"2021-01-26T08:09:52.370Z",
+         "previousScreeningAt":"2021-01-26T08:09:52.370Z",
+         "reasonToSave":0,
+         "overrulingScreeningRulesApplied":[
+            0
          ],
-         "AddedFlags":1,
-         "RemovedFlags":33,
-         "AddedPollutants":[
-            
+         "addedFlags":0,
+         "removedFlags":0,
+         "addedPollutants":[
+            "string"
          ],
-         "RemovedPollutants":[
-            
+         "removedPollutants":[
+            "string"
          ],
-         "AddedPollutionCauses":[
-            
+         "addedPollutionCauses":[
+            {
+               "compoundName":"string",
+               "industry":{
+                  "name":"string",
+                  "codeValue":"string"
+               }
+            }
          ],
-         "RemovedPollutionCauses":[
-            
+         "removedPollutionCauses":[
+            {
+               "compoundName":"string",
+               "industry":{
+                  "name":"string",
+                  "codeValue":"string"
+               }
+            }
          ],
-         "AddedActivities":[
-            
+         "addedActivities":[
+            {
+               "compoundName":"string",
+               "activity":{
+                  "name":"string",
+                  "codeValue":"string",
+                  "translatedCompound":"string",
+                  "type":0
+               }
+            }
          ],
-         "RemovedActivities":[
-            
+         "removedActivities":[
+            {
+               "compoundName":"string",
+               "activity":{
+                  "name":"string",
+                  "codeValue":"string",
+                  "translatedCompound":"string",
+                  "type":0
+               }
+            }
          ],
-         "AddedMissingActivities":[
-            
+         "addedMissingActivities":[
+            {
+               "code":"string",
+               "description":"string",
+               "translatedCompound":"string",
+               "type":1
+            }
          ],
-         "RemovedMissingActivities":[
-            
+         "removedMissingActivities":[
+            {
+               "code":"string",
+               "description":"string",
+               "translatedCompound":"string",
+               "type":1
+            }
          ],
-         "AddedMissingPollutionCauses":[
-            
+         "addedMissingPollutionCauses":[
+            {
+               "code":"string",
+               "description":"string",
+               "translatedCompound":"string",
+               "type":1
+            }
          ],
-         "RemovedMissingPollutionCauses":[
-            
+         "removedMissingPollutionCauses":[
+            {
+               "code":"string",
+               "description":"string",
+               "translatedCompound":"string",
+               "type":1
+            }
          ],
-         "AddedMissingPollutantComponents":[
-            
+         "addedMissingPollutantComponents":[
+            {
+               "code":"string",
+               "description":"string",
+               "translatedCompound":"string"
+            }
          ],
-         "RemovedMissingPollutantComponents":[
-            
+         "removedMissingPollutantComponents":[
+            {
+               "code":"string",
+               "description":"string",
+               "translatedCompound":"string"
+            }
          ],
-         "AddedV1PolygonAreaInTotal":0.0,
-         "RemovedV1PolygonAreaInTotal":0.0,
-         "AddedV2PolygonAreaInTotal":0.0,
-         "RemovedV2PolygonAreaInTotal":0.0,
-         "AddedExceedFactor":0.0,
-         "RemovedExceedFactor":0.0,
-         "ScreeningTriggeredBy":1,
-         "ReassessedToStatus": 0,
-         "ReassessmentComment": "test"
+         "addedV1PolygonAreaInTotal":0,
+         "removedV1PolygonAreaInTotal":0,
+         "addedV2PolygonAreaInTotal":0,
+         "removedV2PolygonAreaInTotal":0,
+         "addedExceedFactor":0,
+         "removedExceedFactor":0,
+         "reassessedToStatus":0,
+         "reassessmentComment":"string",
+         "screeningTriggeredBy":0
       },
-      "LocationScreeningRisk":1,
-      "ScreeningPolygonResult":{
-               "Type":1,
-               "HasData":true,
-               "Factor":59224.976254764406,
-               "PolygonStatus":0,
-               "Reassessment":{
-                    "ReassessedToStatus":0,
-                    "ReassementDate":"2021-01-26T07:55:41.3779399+00:00",
-                    "Comment":"test",
-                    "CaseWorker":{
-                         "Id":"-",
-                         "Name":"MSTGR",
-                         "Email":"ppd@globeteam.com",
-                         "Cvr":"25798376",
-                         "Region":0
-                    }
-                },
-               "Pollutant":"2,4-dichlorphenol"
-      },
-      "CreatedAt":"2021-01-26T06:26:36.4255769+00:00",
-      "LocationId":"8d851502-0b69-4df7-a828-0f60404306b1",
-      "LocationNumber":"661-30070",
-      "Region":1082,
-      "Id":"fbd9258d-fc70-4e34-9dd8-acbc006a2c21"
+      "locationScreeningRisk":0,
+      "screeningPolygonResult":{
+         "type":0,
+         "hasData":true,
+         "factor":0,
+         "polygonStatus":0,
+         "reassessment":{
+            "reassessedToStatus":0,
+            "reassementDate":"2021-01-26T08:09:52.370Z",
+            "comment":"string",
+            "caseWorker":{
+               "id":"string",
+               "name":"string",
+               "email":"string",
+               "cvr":"string",
+               "region":0
+            }
+         },
+         "pollutant":"string"
+      }
    },
    "eventType":"Jar.Screening.New",
    "eventTime":"2021-01-26T06:26:40.2168612Z",
