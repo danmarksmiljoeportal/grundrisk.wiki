@@ -809,8 +809,10 @@ There is a need to provide latest screening data together with screening log and
   }
 }
 ```
-ScreeningPolygonResult has carried piece of information about the location latest screening status including about polygon type, risk status, screening factor, pollutant component, and reasssessment data, hasData is metadata indicate screeningPolygonResult is not null or empty data
+ScreeningPolygonResult has carried piece of information about the location latest screening status including about polygon type, risk status, screening factor, pollutant component, and reasssessment data, hasData is metadata indicate screeningPolygonResult is not null or empty data.
+
 [Definition of PolygonType enum](./PolygonType-enum)
+
 [Definition of ScreeningPolygonStatus enum](./ScreeningPolygonStatus-enum)
 
 - Endpoint to fetching location, risk calculations data:
