@@ -834,56 +834,57 @@ There are 3 events to be sent to Jar as following listed:
   - Schema:
 ```json
 {
-   "id":"3e8ceb09-186c-452a-ac61-acb00039309f",
+   "id":"fbd9258d-fc70-4e34-9dd8-acbc006a2c21",
+   "topic":"/subscriptions/fba565a8-9d8b-4667-9650-42dfffff035d/resourceGroups/grundriskudv/providers/Microsoft.EventGrid/topics/grsk-udv-jar-egt",
    "subject":"Jar.Screening.New",
    "data":{
-      "NewScreeningAt":"2021-01-14T03:28:14.1558744+00:00",
-      "PreviousScreeningAt":"2021-01-13T23:31:38.3342789+00:00",
-      "ReasonToSave":1,
+      "NewScreeningAt":"2021-01-26T06:26:36.4255769+00:00",
+      "PreviousScreeningAt":"2021-01-26T04:01:59.7819465+00:00",
+      "ReasonToSave":10,
       "ScreeningLog":{
-         "NewScreeningAt":"2021-01-14T03:28:14.1558744+00:00",
-         "PreviousScreeningAt":"2021-01-13T23:31:38.3342789+00:00",
-         "ReasonToSave":1,
+         "NewScreeningAt":"2021-01-26T06:26:36.4255769+00:00",
+         "PreviousScreeningAt":"2021-01-26T04:01:59.7819465+00:00",
+         "ReasonToSave":10,
          "OverrulingScreeningRulesApplied":[
-
+            40
          ],
-         "AddedFlags":0,
-         "RemovedFlags":0,
+         "AddedFlags":1,
+         "RemovedFlags":33,
          "AddedPollutants":[
-
+            
          ],
          "RemovedPollutants":[
-
+            
          ],
          "AddedPollutionCauses":[
-
+            
          ],
          "RemovedPollutionCauses":[
-
+            
          ],
          "AddedActivities":[
-
+            
          ],
          "RemovedActivities":[
-
+            
          ],
          "AddedMissingActivities":[
-
+            
          ],
          "RemovedMissingActivities":[
-
+            
          ],
          "AddedMissingPollutionCauses":[
-
+            
          ],
          "RemovedMissingPollutionCauses":[
-
+            
          ],
          "AddedMissingPollutantComponents":[
-
+            
          ],
          "RemovedMissingPollutantComponents":[
-
+            
          ],
          "AddedV1PolygonAreaInTotal":0.0,
          "RemovedV1PolygonAreaInTotal":0.0,
@@ -893,16 +894,22 @@ There are 3 events to be sent to Jar as following listed:
          "RemovedExceedFactor":0.0,
          "ScreeningTriggeredBy":1
       },
-      "ReassessedToStatus":0,
-      "ReassementDate":"0001-01-01T00:00:00+00:00",
-      "CreatedAt":"2021-01-14T03:28:14.1558744+00:00",
-      "LocationId":"81fafe52-4742-4316-b2ca-dc3bbd3445fc",
-      "LocationNumber":"230-05005",
-      "Region":1084,
-      "Id":"3e8ceb09-186c-452a-ac61-acb00039309f"
+      "LocationScreeningRisk":1,
+      "ScreeningPolygonResult":{
+         "Type":0,
+         "HasData":true,
+         "Factor":1141.8569521352997,
+         "PolygonStatus":1,
+         "Pollutant":"MTBE"
+      },
+      "CreatedAt":"2021-01-26T06:26:36.4255769+00:00",
+      "LocationId":"8d851502-0b69-4df7-a828-0f60404306b1",
+      "LocationNumber":"661-30070",
+      "Region":1082,
+      "Id":"fbd9258d-fc70-4e34-9dd8-acbc006a2c21"
    },
    "eventType":"Jar.Screening.New",
-   "eventTime":"2021-01-14T03:28:14.8873174Z",
+   "eventTime":"2021-01-26T06:26:40.2168612Z",
    "metadataVersion":"1",
    "dataVersion":"1.0"
 }
