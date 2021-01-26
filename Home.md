@@ -585,7 +585,7 @@ There is a need to provide latest screening data together with screening log and
   "v1ScreeningResults": [
     {
       "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-      "createdAt": "2021-01-08T04:29:02.795Z",
+      "createdAt": "2021-01-26T07:07:28.087Z",
       "status": 0,
       "industry": {
         "name": "string",
@@ -629,7 +629,7 @@ There is a need to provide latest screening data together with screening log and
   "v2ScreeningResults": [
     {
       "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-      "createdAt": "2021-01-08T04:29:02.795Z",
+      "createdAt": "2021-01-26T07:07:28.087Z",
       "status": 0,
       "industry": {
         "name": "string",
@@ -671,8 +671,8 @@ There is a need to provide latest screening data together with screening log and
     }
   ],
   "screeningLog": {
-    "newScreeningAt": "2021-01-08T04:29:02.795Z",
-    "previousScreeningAt": "2021-01-08T04:29:02.795Z",
+    "newScreeningAt": "2021-01-26T07:07:28.087Z",
+    "previousScreeningAt": "2021-01-26T07:07:28.087Z",
     "reasonToSave": 0,
     "overrulingScreeningRulesApplied": [
       0
@@ -780,6 +780,26 @@ There is a need to provide latest screening data together with screening log and
     "reassessedToStatus": 0,
     "reassessmentComment": "string",
     "screeningTriggeredBy": 0
+  },
+  "locationScreeningRisk": 0,
+  "screeningPolygonResult": {
+    "type": 0,
+    "hasData": true,
+    "factor": 0,
+    "polygonStatus": 0,
+    "reassessment": {
+      "reassessedToStatus": 0,
+      "reassementDate": "2021-01-26T07:07:28.088Z",
+      "comment": "string",
+      "caseWorker": {
+        "id": "string",
+        "name": "string",
+        "email": "string",
+        "cvr": "string",
+        "region": 0
+      }
+    },
+    "pollutant": "string"
   }
 }
 ```
@@ -838,8 +858,6 @@ There are 3 events to be sent to Jar as following listed:
    "topic":"/subscriptions/fba565a8-9d8b-4667-9650-42dfffff035d/resourceGroups/grundriskudv/providers/Microsoft.EventGrid/topics/grsk-udv-jar-egt",
    "subject":"Jar.Screening.New",
    "data":{
-      "NewScreeningAt":"2021-01-26T06:26:36.4255769+00:00",
-      "PreviousScreeningAt":"2021-01-26T04:01:59.7819465+00:00",
       "ReasonToSave":10,
       "ScreeningLog":{
          "NewScreeningAt":"2021-01-26T06:26:36.4255769+00:00",
