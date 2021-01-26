@@ -572,6 +572,10 @@ Then this screening log data will be used in many places like the Jar endpoints 
 
 [Definition of ScreeningTriggeredBy enum](./ScreeningTriggeredBy-enum)
 
+[Definition of RiskAssessmentStatus enum](./RiskAssessmentStatus-enum)
+
+[Definition of ScreeningFlag enum](./ScreeningFlag-enum)
+
 # 13. Jar endpoints
 There is a need to provide latest screening data together with screening log and risk calculations data to Jar consuming those data, thus some endpoints are created to adapt this need. Also, Jar's events are created to do notification jobs to Jar system side once there is a new screening or a new risk calculation being started or updated.
 
