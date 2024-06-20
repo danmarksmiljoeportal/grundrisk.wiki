@@ -1155,7 +1155,7 @@ There are 3 events to be sent to Jar as following listed:
 
 # 15. Preliminary screening endpoint - Version 2
 
-The endpoint is version 2 of the `/preliminaryScreening` endpoint. Its functionality is same older and only a difference is that transforms region for locations at Hovedstaden (1084) to Bornholm (400) for bornholm municipalities (from 400 to 409). One will received more data from request payload for Region and Municipality fields. They are showed on following request payload (also known Input).
+The endpoint is version 2 of the `/preliminaryScreening` endpoint. Its functionality is same older one and only a difference is that transforms region for locations at Hovedstaden (1084) to Bornholm (400) for Bornholm municipalities (from 400 to 409). It will be received more data from request payload for Region and Municipality fields. They are showed on following request payload (also known Input).
 
 - API endpoint url
 
@@ -1210,4 +1210,4 @@ The endpoint is version 2 of the `/preliminaryScreening` endpoint. Its functiona
 
 - Response
 
-The response is same for reponse of the `/preliminaryScreenings/v2` endpoint at section [10. Test input  for preliminary screening](#10-test-input--for-preliminary-screening)
+The response is same for reponse of the `/preliminaryScreenings` endpoint at section [10. Test input  for preliminary screening](#10-test-input--for-preliminary-screening)
