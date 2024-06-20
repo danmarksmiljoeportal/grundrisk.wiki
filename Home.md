@@ -2,12 +2,12 @@ Grundrisk API integration guide to Preliminary screening endpoint.
 
 #### Table of Contents
 - [1. The code](#1-the-code)
-  * [.net core client with security](#net-core-client-with-security)
-  * [How to generate C# API Client from swagger via NSwagStudio](#how-to-generate-c-api-client-from-swagger-via-nswagstudio)
-  * [Spa that show data](#spa-that-show-data)
+  - [.net core client with security](#net-core-client-with-security)
+  - [How to generate C# API Client from swagger via NSwagStudio](#how-to-generate-c-api-client-from-swagger-via-nswagstudio)
+  - [Spa that show data](#spa-that-show-data)
 - [2. Security and access to the endpoint](#2-security-and-access-to-the-endpoint)
-  * [API urls](#api-urls)
-  * [Web urls](#web-urls)
+  - [API urls](#api-urls)
+  - [Web urls](#web-urls)
 - [3. Danmarks Miljøportal's Identity Provider](#3-danmarks-miljøportals-identity-provider)
 - [4. The screening flags in the response from the API endpoint `/preliminaryScreenings`](#4-the-screening-flags-in-the-response-from-the-api-endpoint-preliminaryscreenings)
 - [5. Standard parameters in the response](#5-standard-parameters-in-the-response)
@@ -20,10 +20,12 @@ Grundrisk API integration guide to Preliminary screening endpoint.
 - [12. Screening log](#12-screening-log)
 - [13. Jar endpoints](#13-jar-endpoints)
 - [14. Notification events sent to Jar](#14-notification-events-sent-to-jar)
+- [15. Preliminary Screening endpoint - Version 2](#15-preliminary-screeninge-endpoint-version-2)
 
 # 1. The code
 
 ## .net core client with security
+
 Dmp.Examples.GrundriskIntegration is the The .net core client is located in the folder of the same name.
 
 It does a full codeflow login and then calls the grundrisk preliminary screening. Remember to look into "1. Security and access to the endpoint" as you would need the client id and secret.
@@ -33,10 +35,12 @@ It is located in the folder DMP.examples.GrundriskIntegration and it is also fou
 https://github.com/danmarksmiljoeportal/grundrisk/tree/master/Dmp.Examples.GrundriskIntegration
 
 ## How to generate C# API Client from swagger via NSwagStudio
+
 - Download NSwagStudio and document at here: https://github.com/RicoSuter/NSwag/wiki/NSwagStudio
 - After installing, using `GrundriskApiClient.nswag` file in `Dmp.Examples.GrundriskIntegration` folder and generate API Client
 - There is issue with `Required = Newtonsoft.Json.Required.DisallowNull` when generate the code (https://github.com/RicoSuter/NSwag/issues/1991 ). So, we need to add custom json settings for API Client
-```csharp
+
+```cs
 public partial class GrundriskClient
 {
     partial void UpdateJsonSerializerSettings(JsonSerializerSettings settings)
@@ -55,12 +59,12 @@ public class SafeContractResolver : DefaultContractResolver
     }
 }
 ```
+
 - Refer the example `GrundriskClient.cs` and `GrundriskClient.Setting.cs` in code
 
-## Spa that show data
+## SPA that show data
+
 The code consist of a SPA using Angular which shows how to fetch data and a .net core client and has no security included and is is intended to show how data can be displayed.
-
-
 
 # 2. Security and access to the endpoint
 
@@ -86,10 +90,10 @@ Please contact Danmarks Mlijøportal's support at support@miljoeportal.dk to get
 | DEMO        | https://grundrisk.demo.miljoeportal.dk/ |
 | PROD        | https://grundrisk.miljoeportal.dk/ |
 
-
 The production is not ready before July 1. 2020.
 
 # 3. Danmarks Miljøportal's Identity Provider
+
 Danmarks Miljøportal's identity provider supports OpenID Connect, a simple identity layer on top of the OAuth 2.0 protocol, which allows computing clients to verify the identity of an end-user based on the authentication performed by an authorization server, as well as to obtain basic profile information about the end-user in an interoperable and REST-like manner. In technical terms, OpenID Connect specifies a RESTful HTTP API, using JSON as a data format.
 
 OpenID Connect allows a range of clients, including Web-based, mobile, and JavaScript clients, to request and receive information about authenticated sessions and end-users. The specification suite is extensible, supporting optional features such as encryption of identity data, discovery of OpenID Providers, and session management.
@@ -99,7 +103,6 @@ OpenID Connect defines a discovery mechanism, called OpenID Connect Discovery, w
 https://log-in.test.miljoeportal.dk/runtime/oauth2/.well-known/openid-configuration
 
 https://log-in.miljoeportal.dk/runtime/oauth2/.well-known/openid-configuration
-
 
 The identity provider supports the OAuth 2.0 / OpenID Connect flow ``Authorization code``.
 
@@ -115,7 +118,7 @@ When you receive a response from the preliminary screenings for each compound th
 
 2. The enums for calculating which flags that we can derive of the flag value, we use the bitwise left operation. The flag enums are like this:
 
-```
+```json
     None = 0 << 0,
     Bly_kobber_eller_PAH = 1 << 0,
     Kompleks_geologi = 1 << 1,
@@ -127,12 +130,11 @@ When you receive a response from the preliminary screenings for each compound th
 ```
 
 In our example where the value is decimal 9 and 1001 as binary, can we now derive the following:
+
  1. Bly_Kobber_eller_PAH is lit on as this is the first 1 in the 1001
  2. Svag_geologi is also lit as we have 1 in the end 1001.
 
-
 Next is to put at more wording on the flag enum - here do we use this:
-
 
 - Bly_kobber_eller_PAH
   - Bly, kobber eller PAH fjernet i trin 1
@@ -187,18 +189,21 @@ The response will show the links:
 
 # 7. Landfills
 The preliminary screening will now scan the input for the following activities or pollutioncause in order to determine if the input constitutes a landfill location.
+
 1. Activitites is located here: https://dkjord-api.demo.miljoeportal.dk/api/locations/landfills/activities
 
 and has currently the codes
-```
-	['063', '065', '066', '067', '068', '069']
-```
-2. Pollutioncauses is located here: https://dkjord-api.demo.miljoeportal.dk/api/locations/landfills/pollutioncauses
 
-and has currently the codes
+```cs
+['063', '065', '066', '067', '068', '069']
 ```
+
+2. Pollutioncauses is located here: https://dkjord-api.demo.miljoeportal.dk/api/locations/landfills/pollutioncauses and has currently the codes
+
+```cs
 	['90.02.00', '90.02.10', '90.02.20']
 ```
+
 3. If it does match one of the code it will constitute landfill it will get the following compounds added which then will be screened along with the other input.
 
 The compounds that are added are obtained from: https://dkjord-api.demo.miljoeportal.dk/api/locations/landfills/pollutants
@@ -222,42 +227,54 @@ and has currently the values
 
 [Definition of CompoundOrigin enum](./CompoundOrigin-enum)
 
-* If IsLandfill of preliminary screening in the response is true, the list of preliminary screening contains 10 results that have CompoundOrigin is Landfill
+- If IsLandfill of preliminary screening in the response is true, the list of preliminary screening contains 10 results that have CompoundOrigin is Landfill
 
 # 8. Removal reasons
+
 The removal reasons are set if the Removed parameter is set to true.
 
 At this case the removalreason will have an value like for instance 13.
 
 To translate this into the removal reasons shown on the grundrisk web use this:
 
-	NotRemoved = 0, // default value
-        [Description('MTBE fjernet ifm. olie-miljø-pulje'],)]
-        Removed_0_1 = 01,
-        [Description(" 'MTBE fjernet, grundet aktiviteter vedr. værksted/olie']]
-        Removed_0_2 = 02,
-        [Description("'Fjernet grundet modelstof NVOC/COD/Ammonium/PAH/Bly/Kobber'])]
-        Removed_1_1 = 11,
-        [Description(Fjernet grundet stofgruppe PAH/Bly/Kobber']]
-        Removed_1_2 = 12,
-        [Description("'Forureningsfladen er 0')]
-        Removed_1_3 = 13,
-        [Description("'Grundet dæklagets tykkelse forventes det ikke, at forureningsstoffet når grundvandet'],]
-        Removed_2_1 = 21,
-        [Description('Fjernet grundet bestemte stoffer']
-        Removed_2_2 = 22,
-        [Description ('GVK er større end koncentration efter vertikal transport']
-        Removed_2_3 = 23,
-        [Description('MTBE fjernet grundet dæklagstykkelsen]
-        Removed_2_4 = 24,
-        // Step 3
-        [Description('GVK er større end koncentration efter horisontalt transport)]
-        Removed_3_1 = 31
+```cs
+  // default value
+  NotRemoved = 0, 
 
+  // Step 0
+  [Description('MTBE fjernet ifm. olie-miljø-pulje'],)]
+  Removed_0_1 = 01,
+  [Description('MTBE fjernet, grundet aktiviteter vedr. værksted/olie']]
+  Removed_0_2 = 02,
 
-# 9. CompoundTranslationType enum:
-CompoundTranslationType is a enum with these values: Activity, PollutionCause, Pollutant
+  // Step 1
+  [Description('Fjernet grundet modelstof NVOC/COD/Ammonium/PAH/Bly/Kobber'])]
+  Removed_1_1 = 11,
+  [Description('Fjernet grundet stofgruppe PAH/Bly/Kobber']]
+  Removed_1_2 = 12,
+  [Description('Forureningsfladen er 0')]
+  Removed_1_3 = 13,
+
+  // Step 2
+  [Description('Grundet dæklagets tykkelse forventes det ikke, at forureningsstoffet når grundvandet']
+  Removed_2_1 = 21,
+  [Description('Fjernet grundet bestemte stoffer']
+  Removed_2_2 = 22,
+  [Description ('GVK er større end koncentration efter vertikal transport']
+  Removed_2_3 = 23,
+  [Description('MTBE fjernet grundet dæklagstykkelsen']
+  Removed_2_4 = 24,
+
+  // Step 3
+  [Description('GVK er større end koncentration efter horisontalt transport')]
+  Removed_3_1 = 31
 ```
+
+# 9. CompoundTranslationType enum
+
+CompoundTranslationType is a enum with these values: Activity, PollutionCause, Pollutant
+
+```cs
     Activity = 0,
     PollutionCause = 1,
     Pollutant = 2
@@ -269,12 +286,12 @@ If the result is V1 and from PollutionCause, CompoundTranslationType is Pollutio
 
 If the result is V2, CompoundTranslationType is Pollutant
 
-
 # 10. Test input  for preliminary screening
 
 It produces produces 2 flags  - value 8 and 9 and standard parameters
 
-* Request
+- Request
+
 ```json
 {
   "locationNumber": "000-00003",
@@ -307,17 +324,70 @@ It produces produces 2 flags  - value 8 and 9 and standard parameters
 
 ```
 
-* Response (part of the response)
+- Response (part of the response)
 
 ```json
-Response (part of the response)
-"polygonArea": 78.5398178100586,     "factor": 0,     "compoundName": "Bly",     "industryName": "Servicestationer",     "activityName": "Benzin og olie, salg af", "flag": 9,
+{
+  ...
+  "preliminaryScreeningResults": [
+    ...
+    {
+      "locationId": "bfa2c914-51d2-4f41-8852-b08c00578163",
+      "preliminaryScreeningId": "c0f73b2a-cfaa-4fd5-ada0-b1950084c27f",
+      "createdAt": "2024-06-20T08:03:57.8016699+00:00",
+      "status": 2,
+      "industry": {
+          "name": "Indsamling og behandling af andet affald",
+          "codeValue": "90.02.00"
+      },
+      "activity": {
+          "name": "Fyldplads, deponering",
+          "codeValue": "63",
+          "translatedCompound": null,
+          "type": 0
+      },
+      "compoundName": "Carbon,org,NVOC",
+      "compoundCasNr": "",
+      "qualityCriterion": 8.989999771118164,
+      "qualityCriterionType": 3,
+      "worstCaseConcentration": 73000.0,
+      "concentrationOrigin": 1,
+      "coverThickness": 0.36810760722539554,
+      "dataQuality": 2,
+      "concentrationDownstream": 0.0,
+      "removed": true,
+      "removalReason": 11,
+      "logInfo": [],
+      "concTopTables": 0.0,
+      "conc100mGrundRisk": 0.0,
+      "factor": 0.0,
+      "flag": 0,
+      "polygonType": 1,
+      "polygonArea": 163.87679669065588,
+      "standardParameters": {
+          "infiltration": 100.0,
+          "aquiferDepth": 2.3686111,
+          "headGradient": 0.00305435,
+          "lithoCode": 1.0,
+          "distNearestWaterWell": 1000.0,
+          "distNoClay": 238.13659333991328,
+          "porosity": 0.0,
+          "horizontalHydraulicConductivity": 0.0,
+          "firstOrderDegradationRate": 0.0
+      },
+      "compoundOrigin": 2,
+      "sourceSize": 163.87679669065588,
+      "compoundTranslationType": 2,
+      "id": "9df7de9a-ed1a-4b28-9a4e-b1950084ecac"
+    }
+    ...
+  ]
+  ...
+}
 ```
 
-```json
-"standardParameters": {       "infiltration": 100,       "aquiferDepth": 14.34807491,       "headGradient": 0.007,       "lithoCode": 1,       "distNearestWaterWell": 675.1535179323225,       "distNoClay": 669.5346970240031,       "porosity": 0,       "horizontalHydraulicConductivity": 0,       "firstOrderDegradationRate": 0     },
-```
 For each compound do you get this result:
+
 ```json
 {
   "id": "b2d971a3-7e50-4cd2-8433-ac870031ab66",
@@ -427,7 +497,7 @@ For each compound do you get this result:
       "compoundTranslationType": 2,
       "id": "bf2f3e6c-47b6-414b-9a90-ac870031b937"
     },
-	...
+...
   ],
   "locationId": "ec072d62-d5ad-4f07-ab24-ac870031ab79",
   "locationNumber": "000-00003"
@@ -435,8 +505,10 @@ For each compound do you get this result:
  ```
 
 # 11. Overruling screening
+
 Overruling screening rules are applied to determine whether or not screening data will be saved or discard by applying several rules.
 There are 10 rules to be applied.
+
 - Comparison rule 1: Save screening if exceedingfactor changes from <1 to >1
 - Comparison rule 2: Save screening if exceedingfactor changes from >1 to <1
 - Comparison rule 3: Save screening if exceeding factor changes more than 5%(configurable)
@@ -451,9 +523,12 @@ There are 10 rules to be applied.
 [Definition of OverrulingScreeningType enum](./OverrulingScreeningType-enum)
 
 # 12. Screening log
+
 One of the output after doing a screening is the screening log.
 Then this screening log data will be used in many places like the Jar endpoints and load screening details
-* Schema:
+
+- Schema:
+
  ```json
 "screeningLog": {
     "newScreeningAt": "2021-01-15T04:34:05.440Z",
@@ -579,11 +654,13 @@ Then this screening log data will be used in many places like the Jar endpoints 
 [Definition of LocationScreeningRisk enum](./LocationScreeningRisk-enum)
 
 # 13. Jar endpoints
+
 There is a need to provide latest screening data together with screening log and risk calculations data to Jar consuming those data, thus some endpoints are created to adapt this need. Also, Jar's events are created to do notification jobs to Jar system side once there is a new screening or a new risk calculation being started or updated.
 
 - Endpoint to fetch latest screening, screening results data together with screening log:
   - /jar/locations/{locationNumber}/screenings
-* Response body:
+- Response body:
+
 ``` json
 {
   "locationNumber": "string",
@@ -813,6 +890,7 @@ There is a need to provide latest screening data together with screening log and
   }
 }
 ```
+
 ScreeningPolygonResult has carried piece of information about the location latest screening status including about polygon type, risk status, screening factor, pollutant component, and reasssessment data, hasData is metadata indicate screeningPolygonResult is not null or empty data.
 
 [Definition of PolygonType enum](./PolygonType-enum)
@@ -821,7 +899,8 @@ ScreeningPolygonResult has carried piece of information about the location lates
 
 - Endpoint to fetching location, risk calculations data:
   - /jar/locations/{locationNumber}/riskCalculations
-* Response body:
+- Response body:
+
 ``` json
 {
   "locationNumber": "string",
@@ -852,20 +931,22 @@ ScreeningPolygonResult has carried piece of information about the location lates
 ```
 
 # 14. Notification events sent to Jar
+
 There is created 5 storageaccounts which have the queue called "messages".
 
 The storage accounts and their regions:
 
-* RegionH - grskprodjar1084sto
-* RegionSj - grskprodjar1085sto
-* RegionSyd - grskprodjar1083stp
-* RegionMidt - grskprodjar1082sto
-* RegionNord - grskprodjar1081sto
+- RegionH - grskprodjar1084sto
+- RegionSj - grskprodjar1085sto
+- RegionSyd - grskprodjar1083stp
+- RegionMidt - grskprodjar1082sto
+- RegionNord - grskprodjar1081sto
 
 There are 3 events to be sent to Jar as following listed:
 
 - JarScreeningNewEvent : when there is a new screening has been saved, system notifies Jar with this event.
   - Schema:
+
 ```json
 {
    "id":"fbd9258d-fc70-4e34-9dd8-acbc006a2c21",
@@ -1017,8 +1098,10 @@ There are 3 events to be sent to Jar as following listed:
    "dataVersion":"1.0"
 }
 ```
+
 - JarRiskCalculationUnapprovedEvent: when a location start a new risk assessment process, system notifies Jar with this event.
   - Schema:
+
 ```json
 {
    "id":"4d160bb9-99d4-4219-a0df-acb000ff80fe",
@@ -1042,8 +1125,10 @@ There are 3 events to be sent to Jar as following listed:
    "dataVersion":"1.0"
 }
 ```
+
 - JarRiskCalculationApprovedEvent: when a risk assessment details is approved, system notifies Jar with this event.
   - Schema:
+
 ```json
 {
    "id":"4d160bb9-99d4-4219-a0df-acb000ff80fe",
@@ -1068,3 +1153,61 @@ There are 3 events to be sent to Jar as following listed:
 }
 ```
 
+# 15. Preliminary screening endpoint - Version 2
+
+The endpoint is version 2 of the `/preliminaryScreening` endpoint. Its functionality is same older and only a difference is that transforms region for locations at Hovedstaden (1084) to Bornholm (400) for bornholm municipalities (from 400 to 409). One will received more data from request payload for Region and Municipality fields. They are showed on following request payload (also known Input).
+
+- API endpoint url
+
+| Environment | Url |
+| ----------- | ---------------- |
+| TEST        | https://grundrisk-api.test.miljoeportal.dk/preliminaryScreenings/v2 |
+| DEMO        | https://grundrisk-api.demo.miljoeportal.dk/preliminaryScreenings/v2 |
+| PROD        | https://grundrisk-api.miljoeportal.dk/preliminaryScreenings/v2 |
+
+- Request Payload (Input)
+
+```json
+{
+    "locationNumber": "400-10039",
+    "pollutantComponentCodes": [
+        "0703",
+        "0490"
+    ],
+    "activities": [
+        {
+            "activityCode": "006",
+            "pollutionCauseCode": "50.50.00"
+        },
+        {
+            "activityCode": "999",
+            "pollutionCauseCode": "25.12.00"
+        },
+        {
+            "activityCode": "999",
+            "pollutionCauseCode": "50.20.10"
+        },
+        {
+            "activityCode": "049",
+            "pollutionCauseCode": "90.02.00"
+        },
+        {
+            "activityCode": "026",
+            "pollutionCauseCode": "90.02.00"
+        }
+    ],
+    "v1ShapeWkts": [
+        "POLYGON ((554931.9389 6145817.3598, 554943.7005 6145814.4546, 554943.7377 6145814.4366, 554957.3742 6145803.8961, 554963.2915 6145805.0073, 554963.3599 6145804.9957, 554982.2349 6145794.1282, 554982.2398 6145794.1252, 554983.5714 6145793.2533, 554995.1822 6145842.5366, 554992.8408 6145844.0876, 554965.4258 6145862.191, 554960.6086 6145861.1682, 554948.7069 6145842.9933, 554957.3674 6145837.738, 554957.4005 6145837.5998, 554948.9235 6145823.9228, 554948.7887 6145823.8888, 554939.6435 6145829.1403, 554931.9389 6145817.3598))"
+    ],
+    "v2ShapeWkts": [
+        "POLYGON ((554944.9397 6145837.2277, 554939.7532 6145829.3079, 554948.8044 6145824.1104, 554957.1773 6145837.6194, 554948.5973 6145842.8258, 554944.9397 6145837.2278, 554944.9397 6145837.2277))"
+    ],
+    "region": "1084", // allowed values from 1081 - 1085
+    "municipality": "400" // allowed values is string with 3 digits.
+}
+
+```
+
+- Response
+
+The response is same for reponse of the `/preliminaryScreenings/v2` endpoint at section [10. Test input  for preliminary screening](#10-test-input--for-preliminary-screening)
