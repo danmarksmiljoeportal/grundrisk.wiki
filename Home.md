@@ -20,7 +20,7 @@ Grundrisk API integration guide to Preliminary screening endpoint.
 - [12. Screening log](#12-screening-log)
 - [13. Jar endpoints](#13-jar-endpoints)
 - [14. Notification events sent to Jar](#14-notification-events-sent-to-jar)
-- [15. Preliminary Screening endpoint - Version 2](#15-preliminary-screeninge-endpoint-version-2)
+- [15. Preliminary Screening endpoint - Version 2](#15-preliminary-screening-endpoint---version-2)
 
 # 1. The code
 
@@ -328,9 +328,9 @@ It produces produces 2 flags  - value 8 and 9 and standard parameters
 
 ```json
 {
-  ...
+  // ...
   "preliminaryScreeningResults": [
-    ...
+    // ...
     {
       "locationId": "bfa2c914-51d2-4f41-8852-b08c00578163",
       "preliminaryScreeningId": "c0f73b2a-cfaa-4fd5-ada0-b1950084c27f",
@@ -380,9 +380,9 @@ It produces produces 2 flags  - value 8 and 9 and standard parameters
       "compoundTranslationType": 2,
       "id": "9df7de9a-ed1a-4b28-9a4e-b1950084ecac"
     }
-    ...
+    // ...
   ]
-  ...
+  // ...
 }
 ```
 
@@ -497,7 +497,7 @@ For each compound do you get this result:
       "compoundTranslationType": 2,
       "id": "bf2f3e6c-47b6-414b-9a90-ac870031b937"
     },
-...
+    // ...
   ],
   "locationId": "ec072d62-d5ad-4f07-ab24-ac870031ab79",
   "locationNumber": "000-00003"
