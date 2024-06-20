@@ -1,6 +1,7 @@
-Grundrisk API integration guide to Preliminary screening endpoint.
+# Grundrisk API integration guide to Preliminary screening endpoint
 
-#### Table of Contents
+## Table of Contents
+
 - [1. The code](#1-the-code)
   - [.net core client with security](#net-core-client-with-security)
   - [How to generate C# API Client from swagger via NSwagStudio](#how-to-generate-c-api-client-from-swagger-via-nswagstudio)
@@ -22,9 +23,9 @@ Grundrisk API integration guide to Preliminary screening endpoint.
 - [14. Notification events sent to Jar](#14-notification-events-sent-to-jar)
 - [15. Preliminary Screening endpoint - Version 2](#15-preliminary-screening-endpoint---version-2)
 
-# 1. The code
+## 1. The code
 
-## .net core client with security
+### .net core client with security
 
 Dmp.Examples.GrundriskIntegration is the The .net core client is located in the folder of the same name.
 
@@ -34,7 +35,7 @@ It is located in the folder DMP.examples.GrundriskIntegration and it is also fou
 
 https://github.com/danmarksmiljoeportal/grundrisk/tree/master/Dmp.Examples.GrundriskIntegration
 
-## How to generate C# API Client from swagger via NSwagStudio
+### How to generate C# API Client from swagger via NSwagStudio
 
 - Download NSwagStudio and document at here: https://github.com/RicoSuter/NSwag/wiki/NSwagStudio
 - After installing, using `GrundriskApiClient.nswag` file in `Dmp.Examples.GrundriskIntegration` folder and generate API Client
@@ -62,11 +63,11 @@ public class SafeContractResolver : DefaultContractResolver
 
 - Refer the example `GrundriskClient.cs` and `GrundriskClient.Setting.cs` in code
 
-## SPA that show data
+### SPA that show data
 
 The code consist of a SPA using Angular which shows how to fetch data and a .net core client and has no security included and is is intended to show how data can be displayed.
 
-# 2. Security and access to the endpoint
+## 2. Security and access to the endpoint
 
 In order to communicate with the endpoint `/screenings/preliminary` the code has to use the OAUTH codeflow against the endpoint. That means you have to contact DMP for registration on the DMP useradm for both test and production.
 
@@ -74,7 +75,7 @@ You will need the role miljoe_grundrisk_foreloebigscreening in order to acces th
 
 Please contact Danmarks Mlijøportal's support at support@miljoeportal.dk to get a client id and client secret for authorization.
 
-## API urls
+### API urls
 
 | Environment | Url |Swagger | Swagger definintion|
 | ----------- | ---------------- |----|---|
@@ -82,7 +83,7 @@ Please contact Danmarks Mlijøportal's support at support@miljoeportal.dk to get
 | DEMO        | https://grundrisk-api.demo.miljoeportal.dk/preliminaryScreenings | https://grundrisk-api.demo.miljoeportal.dk/swagger/ |https://grundrisk-api.demo.miljoeportal.dk/swagger/v1/swagger.json |
 | PROD        | https://grundrisk-api.miljoeportal.dk/preliminaryScreenings | https://grundrisk-api.miljoeportal.dk/swagger/ |https://grundrisk-api.miljoeportal.dk/swagger/v1/swagger.json |
 
-## Web urls
+### Web urls
 
 | Environment | Url |
 | ----------- | ---------------- |
@@ -92,7 +93,7 @@ Please contact Danmarks Mlijøportal's support at support@miljoeportal.dk to get
 
 The production is not ready before July 1. 2020.
 
-# 3. Danmarks Miljøportal's Identity Provider
+## 3. Danmarks Miljøportal's Identity Provider
 
 Danmarks Miljøportal's identity provider supports OpenID Connect, a simple identity layer on top of the OAuth 2.0 protocol, which allows computing clients to verify the identity of an end-user based on the authentication performed by an authorization server, as well as to obtain basic profile information about the end-user in an interoperable and REST-like manner. In technical terms, OpenID Connect specifies a RESTful HTTP API, using JSON as a data format.
 
@@ -110,7 +111,7 @@ The Authorization Code grant type is used by confidential and public clients to 
 
 After the user returns to the client via the redirect URL, the application will get the authorization code from the URL and use it to request an access token.
 
-# 4. The screening flags in the response from the API endpoint `/preliminaryScreenings`
+## 4. The screening flags in the response from the API endpoint `/preliminaryScreenings`
 
 When you receive a response from the preliminary screenings for each compound the following applies:
 
@@ -118,7 +119,7 @@ When you receive a response from the preliminary screenings for each compound th
 
 2. The enums for calculating which flags that we can derive of the flag value, we use the bitwise left operation. The flag enums are like this:
 
-```json
+```cs
     None = 0 << 0,
     Bly_kobber_eller_PAH = 1 << 0,
     Kompleks_geologi = 1 << 1,
@@ -151,7 +152,7 @@ Next is to put at more wording on the flag enum - here do we use this:
 - Risiko_pga_vandindvinding
   - Lokalitet udgør en risiko fordi der ligger en vandindvindingsboring indenfor 100 m
 
-# 5. Standard parameters in the response
+## 5. Standard parameters in the response
 
 When you receive a response from the preliminary screenings for each compound there is also an section called standardParameters.
 
@@ -181,13 +182,14 @@ The values have this description:
 \- distNoClay
 * Afstand til nærmeste boring uden ler i dæklag
 
-# 6. The premilinary screening and riskassessment web links in the response
+## 6. The premilinary screening and riskassessment web links in the response
 
 The response will show the links:
 - `Preliminary screening link: https://grundrisk.demo.miljoeportal.dk/screening/preliminary/location-details/{response.LocationId}`
 - `Preliminary riskassessment link: https://grundrisk.demo.miljoeportal.dk/riskassessment/preliminary/location-details/{response.LocationId}`
 
-# 7. Landfills
+## 7. Landfills
+
 The preliminary screening will now scan the input for the following activities or pollutioncause in order to determine if the input constitutes a landfill location.
 
 1. Activitites is located here: https://dkjord-api.demo.miljoeportal.dk/api/locations/landfills/activities
@@ -201,7 +203,7 @@ and has currently the codes
 2. Pollutioncauses is located here: https://dkjord-api.demo.miljoeportal.dk/api/locations/landfills/pollutioncauses and has currently the codes
 
 ```cs
-	['90.02.00', '90.02.10', '90.02.20']
+['90.02.00', '90.02.10', '90.02.20']
 ```
 
 3. If it does match one of the code it will constitute landfill it will get the following compounds added which then will be screened along with the other input.
@@ -229,7 +231,7 @@ and has currently the values
 
 - If IsLandfill of preliminary screening in the response is true, the list of preliminary screening contains 10 results that have CompoundOrigin is Landfill
 
-# 8. Removal reasons
+## 8. Removal reasons
 
 The removal reasons are set if the Removed parameter is set to true.
 
@@ -270,7 +272,7 @@ To translate this into the removal reasons shown on the grundrisk web use this:
   Removed_3_1 = 31
 ```
 
-# 9. CompoundTranslationType enum
+## 9. CompoundTranslationType enum
 
 CompoundTranslationType is a enum with these values: Activity, PollutionCause, Pollutant
 
@@ -286,7 +288,7 @@ If the result is V1 and from PollutionCause, CompoundTranslationType is Pollutio
 
 If the result is V2, CompoundTranslationType is Pollutant
 
-# 10. Test input  for preliminary screening
+## 10. Test input  for preliminary screening
 
 It produces produces 2 flags  - value 8 and 9 and standard parameters
 
@@ -504,7 +506,7 @@ For each compound do you get this result:
 }
  ```
 
-# 11. Overruling screening
+## 11. Overruling screening
 
 Overruling screening rules are applied to determine whether or not screening data will be saved or discard by applying several rules.
 There are 10 rules to be applied.
@@ -522,7 +524,7 @@ There are 10 rules to be applied.
 
 [Definition of OverrulingScreeningType enum](./OverrulingScreeningType-enum)
 
-# 12. Screening log
+## 12. Screening log
 
 One of the output after doing a screening is the screening log.
 Then this screening log data will be used in many places like the Jar endpoints and load screening details
@@ -653,7 +655,7 @@ Then this screening log data will be used in many places like the Jar endpoints 
 
 [Definition of LocationScreeningRisk enum](./LocationScreeningRisk-enum)
 
-# 13. Jar endpoints
+## 13. Jar endpoints
 
 There is a need to provide latest screening data together with screening log and risk calculations data to Jar consuming those data, thus some endpoints are created to adapt this need. Also, Jar's events are created to do notification jobs to Jar system side once there is a new screening or a new risk calculation being started or updated.
 
@@ -930,7 +932,7 @@ ScreeningPolygonResult has carried piece of information about the location lates
 }
 ```
 
-# 14. Notification events sent to Jar
+## 14. Notification events sent to Jar
 
 There is created 5 storageaccounts which have the queue called "messages".
 
@@ -1153,7 +1155,7 @@ There are 3 events to be sent to Jar as following listed:
 }
 ```
 
-# 15. Preliminary screening endpoint - Version 2
+## 15. Preliminary screening endpoint - Version 2
 
 The endpoint is version 2 of the `/preliminaryScreening` endpoint. Its functionality is same older one and only a difference is that transforms region for locations at Hovedstaden (1084) to Bornholm (400) for Bornholm municipalities (from 400 to 409). It will be received more data from request payload for Region and Municipality fields. They are showed on following request payload (also known Input).
 
